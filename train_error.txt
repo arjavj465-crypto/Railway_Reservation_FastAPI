@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "C:\Users\Arjav Jain\Downloads\Railway_Reservation_FastAPI\Railway_Reservation_FastAPI\main.py", line 117, in search_trains
+    cur.execute(
+  File "C:\Users\Arjav Jain\Downloads\Railway_Reservation_FastAPI\Railway_Reservation_FastAPI\.venv\Lib\site-packages\mysql\connector\cursor.py", line 416, in execute
+    self._connection.cmd_query(
+  File "C:\Users\Arjav Jain\Downloads\Railway_Reservation_FastAPI\Railway_Reservation_FastAPI\.venv\Lib\site-packages\mysql\connector\opentelemetry\context_propagation.py", line 97, in wrapper
+    return method(cnx, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Arjav Jain\Downloads\Railway_Reservation_FastAPI\Railway_Reservation_FastAPI\.venv\Lib\site-packages\mysql\connector\_decorating.py", line 89, in handle_cnx_method
+    raise err
+  File "C:\Users\Arjav Jain\Downloads\Railway_Reservation_FastAPI\Railway_Reservation_FastAPI\.venv\Lib\site-packages\mysql\connector\_decorating.py", line 85, in handle_cnx_method
+    return cnx_method(cnx, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Arjav Jain\Downloads\Railway_Reservation_FastAPI\Railway_Reservation_FastAPI\.venv\Lib\site-packages\mysql\connector\connection.py", line 984, in cmd_query
+    result = self._handle_result(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Arjav Jain\Downloads\Railway_Reservation_FastAPI\Railway_Reservation_FastAPI\.venv\Lib\site-packages\mysql\connector\_decorating.py", line 89, in handle_cnx_method
+    raise err
+  File "C:\Users\Arjav Jain\Downloads\Railway_Reservation_FastAPI\Railway_Reservation_FastAPI\.venv\Lib\site-packages\mysql\connector\_decorating.py", line 85, in handle_cnx_method
+    return cnx_method(cnx, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Arjav Jain\Downloads\Railway_Reservation_FastAPI\Railway_Reservation_FastAPI\.venv\Lib\site-packages\mysql\connector\connection.py", line 745, in _handle_result
+    raise get_exception(packet)
+mysql.connector.errors.ProgrammingError: 1146 (42S02): Table 'railway_project_v4.train_schedule' doesn't exist

@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Railway Reservation System</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f2f5fa;color:#172033}
+header{
+ background:#102b50;color:white;padding:20px 7%;
+ display:flex;justify-content:space-between;align-items:center;
+ flex-wrap:wrap;gap:15px
+}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:#ffb52e}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+.hero{
+ background:linear-gradient(120deg,#102b50dd,#164e82dd),
+ url('https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=1600');
+ background-size:cover;background-position:center;
+ color:white;text-align:center;padding:75px 15px
+}
+.hero h1{font-size:38px;margin-bottom:15px}
+.hero p{font-size:16px;color:#e2eaf5}
+.container{max-width:1100px;margin:30px auto;padding:0 15px}
+.card{
+ background:white;padding:25px;border-radius:12px;
+ box-shadow:0 4px 18px #152b5012;margin-bottom:25px
+}
+h2{color:#12375e;margin-bottom:20px}
+.form-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:18px
+}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:8px}
+input,select{
+ width:100%;padding:13px;border:1px solid #d5dce6;
+ border-radius:7px;font-size:14px;background:white
+}
+button{
+ background:#f49b17;color:white;border:0;padding:13px 22px;
+ border-radius:7px;font-weight:bold;cursor:pointer
+}
+button:hover{background:#d98000}
+.search-btn{margin-top:20px;width:100%;font-size:16px}
+.train{
+ border:1px solid #e0e5ed;padding:20px;border-radius:10px;
+ margin:15px 0;display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap
+}
+.train h3{color:#12375e;margin-bottom:8px}
+.train p{font-size:13px;color:#64748b;margin:5px 0}
+.price{font-size:19px;font-weight:bold;color:#14744c}
+.small{font-size:12px;color:#64748b}
+.stats{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+ gap:15px;margin-bottom:25px
+}
+.stat{
+ background:#12375e;color:white;padding:22px;border-radius:10px
+}
+.stat h3{font-size:25px;color:#ffb52e;margin-bottom:7px}
+.hidden{display:none}
+#ticket{
+ border:2px dashed #1b8a60;background:#f2fff8;
+ padding:20px;border-radius:10px;line-height:2
+}
+footer{
+ background:#102b50;color:white;text-align:center;
+ padding:25px;margin-top:40px
+}
+@media(max-width:600px){
+ .hero h1{font-size:27px}
+ header{justify-content:center}
+ nav{text-align:center}
+ .train{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🚆 Rail<span>Connect</span></div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#search">Book Ticket</a>
+  <a href="#services">Services</a>
+  <a href="#contact">Contact</a>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <h1>Railway Reservation System</h1>
+ <p>Your Journey, Our Responsibility. Book Your Train Tickets Easily.</p>
+</section>
+
+<div class="container">
+
+<div class="stats">
+ <div class="stat"><h3>24/7</h3>Online Booking</div>
+ <div class="stat"><h3>Easy</h3>Ticket Reservation</div>
+ <div class="stat"><h3>Fast</h3>Train Search</div>
+</div>
+
+<section class="card" id="search">
+<h2>🔍 Search Trains</h2>
+<div class="form-grid">
+ <div>
+  <label>From Station</label>
+  <select id="from">
+   <option value="">Select Departure</option>
+   <option>New Delhi</option>
+   <option>Mumbai Central</option>
+   <option>Lucknow Junction</option>
+   <option>Moradabad</option>
+   <option>Chandigarh</option>
+  </select>
+ </div>
+ <div>
+  <label>To Station</label>
+  <select id="to">
+   <option value="">Select Destination</option>
+   <option>New Delhi</option>
+   <option>Mumbai Central</option>
+   <option>Lucknow Junction</option>
+   <option>Moradabad</option>
+   <option>Chandigarh</option>
+  </select>
+ </div>
+ <div>
+  <label>Journey Date</label>
+  <input type="date" id="date">
+ </div>
+ <div>
+  <label>Travel Class</label>
+  <select id="class">
+   <option value="SL">Sleeper (SL)</option>
+   <option value="AC">AC</option>
+  </select>
+ </div>
+</div>
+<button class="search-btn" onclick="searchTrains()">Search Available Trains</button>
+</section>
+
+<section class="card hidden" id="results">
+<h2>🚆 Available Trains</h2>
+<div id="trainList"></div>
+</section>
+
+<section class="card hidden" id="booking">
+<h2>👤 Passenger Details</h2>
+<p class="small" id="selectedTrain"></p><br>
+<div class="form-grid">
+ <div>
+  <label>Passenger Name</label>
+  <input id="name" placeholder="Enter full name">
+ </div>
+ <div>
+  <label>Age</label>
+  <input id="age" type="number" min="1" max="120" placeholder="Enter age">
+ </div>
+ <div>
+  <label>Gender</label>
+  <select id="gender">
+   <option value="">Select Gender</option>
+   <option>Male</option>
+   <option>Female</option>
+   <option>Other</option>
+  </select>
+ </div>
+ <div>
+  <label>Mobile Number</label>
+  <input id="mobile" type="tel" maxlength="10" placeholder="10 digit mobile">
+ </div>
+</div>
+<br>
+<div class="form-grid">
+ <div>
+  <label>Base Fare (₹)</label>
+  <input id="fare" readonly>
+ </div>
+ <div>
+  <label>Discount (10%)</label>
+  <input id="discount" readonly>
+ </div>
+ <div>
+  <label>Total Amount (₹)</label>
+  <input id="total" readonly>
+ </div>
+</div>
+<br>
+<button onclick="bookTicket()">Confirm Booking</button>
+</section>
+
+<section class="card hidden" id="confirmation">
+<h2>✅ Booking Confirmation</h2>
+<div id="ticket"></div>
+<br>
+<button onclick="window.print()">Print Ticket</button>
+<button onclick="location.reload()">New Booking</button>
+</section>
+
+<section class="card" id="services">
+<h2>Our Services</h2>
+<div class="form-grid">
+ <div>🎫 <b>Ticket Booking</b><p class="small">Simple online train reservation.</p></div>
+ <div>🚉 <b>Train Information</b><p class="small">Search trains and routes.</p></div>
+ <div>💺 <b>Seat Availability</b><p class="small">View demo seat availability.</p></div>
+ <div>❌ <b>Cancellation</b><p class="small">Booking cancellation support.</p></div>
+</div>
+</section>
+
+</div>
+
+<footer id="contact">
+ <h3>🚆 RailConnect</h3>
+ <p>Railway Reservation and Ticketing Database System</p>
+ <p>Academic SQL Database Project</p>
+ <p>© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+let selectedTrain = null;
+const API = "";
+document.getElementById("date").min = new Date().toISOString().split("T")[0];
+document.getElementById("date").value = "2026-12-01";
+
+async function searchTrains() {
+ const from = document.getElementById("from").value;
+ const to = document.getElementById("to").value;
+ const date = document.getElementById("date").value;
+ const seatClass = document.getElementById("class").value;
+ if (!from || !to || !date) { alert("Please select departure, destination and date."); return; }
+ if (from === to) { alert("Departure and destination cannot be the same."); return; }
+ const list = document.getElementById("trainList");
+ list.innerHTML = "Searching trains...";
+ document.getElementById("results").classList.remove("hidden");
+ try {
+  const url = `/api/trains?from_station=${encodeURIComponent(from)}&to_station=${encodeURIComponent(to)}&journey_date=${date}&seat_class=${seatClass}`;
+  const response = await fetch(url);
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.detail || "Train search failed.");
+  list.innerHTML = "";
+  if (!data.length) { list.innerHTML = "<p>No trains found for this route/date/class. Try New Delhi → Mumbai Central (1 Dec 2026), New Delhi → Lucknow Junction (2 Dec 2026), or Lucknow Junction → Moradabad (3 Dec 2026).</p>"; }
+  data.forEach(t => {
+   const div = document.createElement("div");
+   div.className = "train";
+   div.innerHTML = `<div><h3>${t.train_name}</h3><p>Train No: ${t.train_number}</p><p>${t.from_station} → ${t.to_station}</p><p>Departure: ${t.departure_time}</p><p>Available Seats: ${t.available_seats}</p></div><div><p class="price">₹${t.fare}</p><p class="small">${seatClass === "SL" ? "Sleeper" : "AC"} fare</p><button type="button">Book Now</button></div>`;
+   div.querySelector("button").addEventListener("click", () => selectTrain(t));
+   list.appendChild(div);
+  });
+  document.getElementById("booking").classList.add("hidden");
+  document.getElementById("confirmation").classList.add("hidden");
+ } catch (error) { list.innerHTML = `<p style="color:#b91c1c">${error.message}</p>`; }
+}
+
+function selectTrain(train) {
+ selectedTrain = train;
+ const base = Number(train.fare);
+ const discount = Math.round(base * 0.10 * 100) / 100;
+ document.getElementById("fare").value = base.toFixed(2);
+ document.getElementById("discount").value = discount.toFixed(2);
+ document.getElementById("total").value = (base - discount).toFixed(2);
+ document.getElementById("selectedTrain").innerText = `${train.train_name} | ${train.from_station} → ${train.to_station} | ${train.seat_class}`;
+ document.getElementById("booking").classList.remove("hidden");
+ document.getElementById("confirmation").classList.add("hidden");
+ document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+}
+
+async function bookTicket() {
+ if (!selectedTrain) { alert("Please search and select a train first."); return; }
+ const payload = {
+  schedule_id: selectedTrain.schedule_id,
+  seat_class: selectedTrain.seat_class,
+  passenger_name: document.getElementById("name").value.trim(),
+  age: Number(document.getElementById("age").value),
+  gender: document.getElementById("gender").value,
+  phone: document.getElementById("mobile").value.trim()
+ };
+ if (!payload.passenger_name || !payload.age || payload.age < 1 || payload.age > 120 || !payload.gender || !/^[6-9]\d{9}$/.test(payload.phone)) {
+  alert("Please enter valid passenger details and a 10-digit mobile number."); return;
+ }
+ try {
+  const response = await fetch("/api/bookings", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)});
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.detail || "Booking failed.");
+  const t = data.ticket;
+  document.getElementById("ticket").innerHTML = `<h3>🚆 RAILCONNECT E-TICKET</h3><b>PNR Number:</b> ${t.pnr}<br><b>Passenger:</b> ${t.passenger}<br><b>Age:</b> ${t.age}<br><b>Gender:</b> ${t.gender}<br><b>Mobile:</b> ${t.phone}<br><b>Train:</b> ${t.train_name}<br><b>Train Number:</b> ${t.train_number}<br><b>Route:</b> ${t.from_station} → ${t.to_station}<br><b>Journey Date:</b> ${t.journey_date}<br><b>Departure:</b> ${t.departure_time}<br><b>Class:</b> ${t.seat_class}<br><b>Base Fare:</b> ₹${t.fare.toFixed(2)}<br><b>Discount:</b> ₹${t.discount.toFixed(2)}<br><b>Total:</b> ₹${t.total.toFixed(2)}<br><hr><b style="color:green">BOOKING CONFIRMED</b>`;
+  document.getElementById("confirmation").classList.remove("hidden");
+  document.getElementById("confirmation").scrollIntoView({behavior:"smooth"});
+ } catch (error) { alert(error.message); }
+}
+</script>
+</body>
+</html>
